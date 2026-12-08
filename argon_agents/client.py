@@ -60,6 +60,9 @@ class ArgonClient:
 
     # -- projects & branches ----------------------------------------------
 
+    def list_projects(self) -> list[dict]:
+        return self._call("GET", "/projects").get("projects") or []
+
     def create_project(self, name: str) -> dict:
         return self._call("POST", "/projects", {"name": name})
 
